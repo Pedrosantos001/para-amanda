@@ -1,0 +1,258 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:Arial, Helvetica, sans-serif;
+    background:#050505;
+    color:white;
+    overflow:hidden;
+}
+
+/* Fundo estrelado */
+
+.stars{
+    position:fixed;
+    inset:0;
+    background:
+    radial-gradient(circle, white 1px, transparent 1px);
+    background-size:40px 40px;
+    opacity:.25;
+    z-index:0;
+}
+
+/* Tela inicial */
+
+#inicio{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.container{
+    text-align:center;
+    z-index:2;
+}
+
+.bouquet{
+    font-size:90px;
+    animation:flutuar 3s ease-in-out infinite;
+}
+
+h1{
+    margin-top:20px;
+    font-size:2.5rem;
+}
+
+p{
+    margin-top:15px;
+    line-height:1.6;
+}
+
+.envelope{
+    font-size:70px;
+    margin-top:20px;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.envelope:hover{
+    transform:scale(1.1);
+}
+
+.hint{
+    display:block;
+    margin-top:10px;
+    opacity:.7;
+}
+
+/* Carta */
+
+.carta{
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,.95);
+    display:none;
+    justify-content:center;
+    align-items:center;
+    z-index:1000;
+}
+
+.carta-conteudo{
+    background:white;
+    color:black;
+    width:90%;
+    max-width:600px;
+    padding:30px;
+    border-radius:15px;
+    animation:subir .6s ease;
+}
+
+.carta-conteudo h2{
+    margin-bottom:20px;
+}
+
+.carta-conteudo button{
+    margin-top:20px;
+    padding:12px 25px;
+    border:none;
+    border-radius:10px;
+    cursor:pointer;
+    font-size:16px;
+}
+
+/* Cena Botafogo */
+
+.hidden{
+    display:none;
+}
+
+#botafogo-scene{
+    position:fixed;
+    inset:0;
+    background:#000;
+    display:none;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    overflow:hidden;
+    z-index:999;
+}
+
+#mensagem-estrela{
+    font-size:2rem;
+    text-align:center;
+    max-width:700px;
+    padding:20px;
+    z-index:2;
+}
+
+#nome-amanda{
+    opacity:0;
+    margin-top:20px;
+    font-size:3rem;
+    font-weight:bold;
+    transition:1.5s;
+    z-index:2;
+}
+
+.aparecer{
+    opacity:1 !important;
+}
+
+/* Estrelas animadas */
+
+.star{
+    position:absolute;
+    color:white;
+    animation:piscando 2s infinite;
+}
+
+@keyframes piscando{
+    0%{opacity:.2;}
+    50%{opacity:1;}
+    100%{opacity:.2;}
+}
+
+/* Escudo */
+
+#escudo-container{
+    opacity:0;
+    margin-top:30px;
+    transition:2s;
+    z-index:2;
+}
+
+#escudo-botafogo{
+    width:220px;
+    filter:drop-shadow(0 0 25px white);
+}
+
+/* Fotos */
+
+#foto1-container{
+    position:absolute;
+    opacity:0;
+    transition:2s;
+
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+
+    z-index:3;
+}
+
+#foto1{
+    width:350px;
+    max-width:90vw;
+    border-radius:20px;
+    box-shadow:0 0 30px rgba(255,255,255,.3);
+    transition:.5s;
+}
+
+#texto-foto{
+    margin-top:20px;
+    text-align:center;
+    font-size:1.3rem;
+    max-width:500px;
+}
+
+#btn-proxima{
+    margin-top:20px;
+    padding:12px 24px;
+    border:none;
+    border-radius:10px;
+    cursor:pointer;
+    font-size:16px;
+    transition:.3s;
+}
+
+#btn-proxima:hover{
+    transform:scale(1.05);
+}
+
+/* Mensagem final */
+
+.final-container{
+    max-width:700px;
+    text-align:center;
+    padding:30px;
+}
+
+.mensagem-final{
+    margin-top:20px;
+    line-height:1.8;
+    font-size:1.2rem;
+}
+
+/* Animações */
+
+@keyframes flutuar{
+    0%{
+        transform:translateY(0);
+    }
+
+    50%{
+        transform:translateY(-15px);
+    }
+
+    100%{
+        transform:translateY(0);
+    }
+}
+
+@keyframes subir{
+    from{
+        opacity:0;
+        transform:translateY(40px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
